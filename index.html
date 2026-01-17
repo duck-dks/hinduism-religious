@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hinduism | Religious Studies</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #fff3d9, #ffe0b3);
+  color: #333;
+}
+
+/* HEADER */
+header {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9933, #ff6600);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4em;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.3em;
+  max-width: 900px;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  background: #cc7a00;
+  padding: 12px;
+  text-align: center;
+  z-index: 10;
+}
+
+nav a {
+  color: white;
+  margin: 0 14px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover { color: #ffe9b3; }
+
+/* SECTIONS */
+section {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 50px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  animation: fadeUp 1.2s;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 { color: #cc6600; font-size: 2.4em; }
+p { line-height: 1.8; font-size: 1.1em; }
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #fff7e6;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  font-size: 1.05em;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover { 
+  transform: scale(1.05); 
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+.icon { font-size: 3em; }
+
+/* GOD SELECTOR BUTTONS */
+.god-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.god-buttons button {
+  background: linear-gradient(135deg, #ff9933, #ff6600);
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.god-buttons button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* QUIZ */
+#quiz { background: linear-gradient(135deg, #fff6e0, #ffffff); }
+.quiz-box {
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* CUSTOM RADIO BUTTONS */
+.quiz-box input[type="radio"] {
+  display: none;
+}
+
+.quiz-box label {
+  display: inline-block;
+  background: #ff9933;
+  color: white;
+  padding: 12px 25px;
+  margin: 5px 0;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1.1em;
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.quiz-box input[type="radio"]:checked + label {
+  background: #ff6600;
+  transform: scale(1.15);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* BUTTON */
+button {
+  background: linear-gradient(135deg, #ff9933, #ff6600);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 40px;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: transform 0.2s;
+}
+
+button:hover { transform: scale(1.05); }
+
+/* PROGRESS BAR */
+.progress {
+  background: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 25px 0;
+}
+
+.progress-bar {
+  height: 22px;
+  width: 0%;
+  background: linear-gradient(135deg, #ff9933, #ff6600);
+  transition: width 0.6s;
+}
+
+/* BADGE */
+.badge {
+  margin-top: 20px;
+  font-size: 1.6em;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+footer {
+  background: #cc7a00;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* SEARCH SECTION */
+#search input {
+  padding: 12px;
+  width: 70%;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+  margin-right: 10px;
+}
+
+#search button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #ff6600;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#search button:hover { opacity: 0.9; }
+
+#searchResult {
+  margin-top: 20px;
+  font-size: 1.1em;
+}
+
+#topBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 12px 18px;
+  border-radius: 50px;
+  background: #ff6600;
+  color: white;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+}
+
+.dark-mode {
+  background: #1e1e1e;
+  color: #f0f0f0;
+}
+.dark-mode section {
+  background: #333;
+  color: #fff;
+}
+.dark-mode nav {
+  background: #444;
+}
+.dark-mode button {
+  background: #ff9933;
+  color: #fff;
+}
+
+.dark-mode header {
+  background: linear-gradient(135deg, #333, #111);
+}
+
+.dark-mode .card {
+  background: #444;
+  color: #fff;
+}
+
+.dark-mode footer {
+  background: #222;
+}
+
+/* PROGRESS INDICATOR */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 0%;
+  background: linear-gradient(90deg, #ff9933, #ff6600);
+  z-index: 2000;
+}
+
+/* SIMPLE MODE */
+.simple p, .simple li {
+  font-size: 1em;
+}
+.gcse p, .gcse li {
+  font-size: 1.15em;
+}
+
+/* SAMSARA WHEEL */
+.samsara-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.samsara-wheel {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 12px solid #ff9933;
+  animation: slowSpin 20s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.samsara-stage {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0% 0%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.samsara-stage span {
+  transform: rotate(-45deg);
+  background: #fff7e6;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.9em;
+}
+
+.samsara-stage:hover span {
+  background: #ffcc80;
+}
+
+/* Moksha exit */
+.moksha {
+  position: absolute;
+  top: 42%;
+  left: 42%;
+  width: 16%;
+  height: 16%;
+  background: gold;
+  border-radius: 50%;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* MYTH BUSTERS */
+.myth {
+  background: #fff3d9;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+.myth strong {
+  color: red;
+}
+
+/* ACHIEVEMENTS */
+.achievement {
+  background: #ffebcc;
+  padding: 15px;
+  border-radius: 15px;
+  margin: 10px 0;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>🕉️ Hinduism</h1>
+<p>GCSE Religious Studies presentation covering beliefs, gods, practices, festivals, and a knowledge quiz.</p>
+</header>
+
+<nav>
+  <a href="#origins">Origins</a>
+  <a href="#beliefs">Beliefs</a>
+  <a href="#gods">Gods</a>
+  <a href="#god-selector">Explore Gods</a>
+  <a href="#practices">Practices</a>
+  <a href="#festivals">Festivals</a>
+  <a href="#search">Search</a>
+  <a href="#quiz">Quiz</a>
+  <button onclick="document.body.classList.toggle('dark-mode')">🌙 Night Mode</button>
+  <button onclick="toggleMode()">🧒 / 🎓 Mode</button>
+</nav>
+
+<section id="god-selector">
+  <h2>👑 Explore Hindu Gods</h2>
+  <div class="god-buttons">
+    <button onclick="scrollToGod('ganesha')">Ganesha</button>
+    <button onclick="scrollToGod('shiva')">Shiva</button>
+    <button onclick="scrollToGod('vishnu')">Vishnu</button>
+    <button onclick="scrollToGod('lakshmi')">Lakshmi</button>
+    <button onclick="scrollToGod('saraswati')">Saraswati</button>
+  </div>
+</section>
+
+<section id="ganesha" class="god-detail">
+  <h2>🐘 Ganesha</h2>
+  <p>Ganesha is the elephant-headed god known as the remover of obstacles and the god of beginnings. He is often depicted with four arms holding symbolic items like an axe, a lotus, and a sweet called modak. His large belly represents abundance and contentment, and he rides a small mouse, symbolizing humility and cleverness. Ganesha is worshipped at the start of new ventures, ceremonies, or journeys to bring success and remove difficulties.</p>
+</section>
+
+<section id="shiva" class="god-detail">
+  <h2>🔥 Shiva</h2>
+  <p>Shiva is one of the principal gods of Hinduism, known as the destroyer and transformer within the Trimurti. He is often depicted with a third eye on his forehead, a crescent moon in his hair, and a trident in hand. Shiva meditates in the mountains and embodies both asceticism and powerful energy. He is worshipped for his ability to remove ignorance, destroy evil, and bring about transformation and renewal in the world.</p>
+</section>
+
+<section id="vishnu" class="god-detail">
+  <h2>🌍 Vishnu</h2>
+  <p>Vishnu is one of the main gods of Hinduism, known as the preserver and protector of the universe. He is often depicted with blue skin, holding a conch, discus, lotus, and mace, and is usually shown resting on the serpent Shesha. Vishnu maintains cosmic order and appears in different incarnations, called avatars, such as Rama and Krishna, to restore balance whenever evil threatens the world.</p>
+</section>
+
+<section id="lakshmi" class="god-detail">
+  <h2>🌸 Lakshmi</h2>
+  <p>Lakshmi is the goddess of wealth, prosperity, and good fortune. She is often depicted sitting or standing on a lotus flower, with gold coins flowing from her hands, symbolizing abundance. Lakshmi is worshipped by Hindus to bring success, happiness, and financial well-being, especially during festivals like Diwali.</p>
+</section>
+
+<section id="saraswati" class="god-detail">
+  <h2>📚 Saraswati</h2>
+  <p>Saraswati is the goddess of knowledge, learning, music, and the arts. She is usually depicted wearing white, sitting on a lotus, and holding a veena, a musical instrument, along with sacred texts. Saraswati is worshipped by students, artists, and scholars to gain wisdom, creativity, and clarity of thought.</p>
+</section>
+
+<script>
+  function scrollToGod(id) {
+    const section = document.getElementById(id);
+    section.scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+<button id="topBtn" onclick="scrollToTop()">⬆️ Top</button>
+
+<script>
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 300) {
+    topBtn.style.display = "block";
+    setTimeout(() => topBtn.style.opacity = "1", 10);
+  } else {
+    topBtn.style.opacity = "0";
+    setTimeout(() => topBtn.style.display = "none", 400);
+  }
+});
+
+function scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+</script>
+<!-- HINDUISM SEARCH BAR -->
+<section id="search">
+  <h2>🔍 Hinduism Search</h2>
+  <input 
+  type="text" 
+  id="searchInput" 
+  placeholder="Search Hinduism terms..."
+  onkeydown="if(event.key==='Enter') searchHinduism()">
+  <button onclick="searchHinduism()">Search</button>
+  <p id="searchResult"></p>
+</section>
+
+<section id="origins">
+<h2>Origins of Hinduism</h2>
+<p>Hinduism is the oldest living religion in the world, originating over 4,000 years ago in the Indus Valley in the Indian subcontinent. It has no single founder and developed gradually through the beliefs and practices of early civilizations and the Indo-Aryan people, who brought oral traditions and hymns that later formed the Vedas, the oldest Hindu scriptures. Over time, further texts such as the Upanishads, Ramayana, Mahabharata, and Bhagavad Gita developed, shaping Hindu ideas about the soul (Atman), ultimate reality (Brahman), duty (Dharma), and rebirth (Samsara), which explains why Hinduism is a diverse religion with many beliefs and forms of worship.</p>
+</section>
+
+<section id="beliefs">
+<h2>Core Beliefs</h2>
+<div class="cards">
+<div class="card"><div class="icon">🔁</div>Samsara<br>The cycle of birth, death, and rebirth.</div>
+<div class="card"><div class="icon">⚖️</div>Karma<br>Actions affect future lives.</div>
+<div class="card"><div class="icon">📜</div>Dharma<br>Moral duty and responsibility.</div>
+<div class="card"><div class="icon">🧘</div>Moksha<br>Freedom from rebirth.</div>
+<div class="card"><div class="icon">🌌</div>Brahman<br>The ultimate reality.</div>
+<div class="card"><div class="icon">💫</div>Atman<br>The eternal soul.</div>
+</div>
+<p>The Atman is part of Brahman, and Moksha is achieved when the soul realises this truth.</p>
+</section>
+
+<section id="gods">
+<h2>Gods and the Trimurti</h2>
+<div class="cards">
+<div class="card"><div class="icon">🐘</div>Ganesha<br>Remover of obstacles.</div>
+<div class="card"><div class="icon">🔥</div>Shiva<br>Destruction and rebirth.</div>
+<div class="card"><div class="icon">🌍</div>Vishnu<br>Preserver of the universe.</div>
+<div class="card"><div class="icon">🌸</div>Lakshmi<br>Wealth and prosperity.</div>
+<div class="card"><div class="icon">📚</div>Saraswati<br>Knowledge and learning.</div>
+</div>
+<p>Many Hindus worship one main god while recognising all gods as forms of Brahman.</p>
+</section>
+
+<section id="practices">
+<h2>Worship and Daily Life</h2>
+<p>Worship (puja) can take place at home or in a mandir. Offerings include flowers, incense, and light. Daily life is guided by dharma, karma, and ahimsa, influencing actions like being vegetarian and helping others. Yoga, meditation, and chanting mantras help focus spiritually.</p>
+<p>In modern Hinduism, worship and daily life are closely connected. Many Hindus practise puja (worship) every day at a home shrine, offering flowers, food, incense, and prayers to a chosen deity such as Vishnu, Shiva, or Lakshmi, while temples are visited for communal worship, especially on festivals. Daily life is guided by dharma (doing one’s duty properly), karma (actions affecting the future), and ahimsa (non-violence), which influence choices such as being vegetarian, showing respect to elders, and helping others. Practices like yoga, meditation, and chanting mantras are common and help Hindus focus spiritually, while festivals such as Diwali and Holi play an important role in bringing families and communities together.   </p>
+<p>Yoga has four main paths: Bhakti (devotion), Karma (action), Jnana (knowledge), and Raja (meditation).</p>
+</section>
+
+<section id="festivals">
+<h2>Festivals</h2>
+<ul>
+<li>Diwali – victory of light over darkness</li>
+<li>Holi – festival of colours and forgiveness</li>
+<li>Navaratri – nine nights worshipping the Goddess</li>
+<li>Janmashtami – birth of Krishna</li>
+<li>Maha Shivaratri – night dedicated to Shiva</li>
+<li>Pongal / Makar Sankranti – harvest festival in South India</li>
+<li>Ganesh Chaturthi – birth of Ganesha</li>
+</ul>
+</section>
+
+<section id="samsara">
+  <h2>🔁 The Cycle of Samsara</h2>
+
+  <div class="samsara-container">
+    <div class="samsara-wheel" id="wheel">
+      <div class="samsara-stage" style="transform: rotate(0deg)">
+        <span>Birth</span>
+      </div>
+      <div class="samsara-stage" style="transform: rotate(90deg)">
+        <span>Life</span>
+      </div>
+      <div class="samsara-stage" style="transform: rotate(180deg)">
+        <span>Death</span>
+      </div>
+      <div class="samsara-stage" style="transform: rotate(270deg)">
+        <span>Rebirth</span>
+      </div>
+
+      <div class="moksha">Moksha</div>
+    </div>
+  </div>
+
+  <p id="samsaraInfo">Click a stage to learn more.</p>
+</section>
+
+<section id="quiz">
+<h2>🎓 GCSE Knowledge Quiz (10 Questions)</h2>
+<div class="quiz-box">
+
+<section id="life-game">
+  <h2>🎭 Life Simulator</h2>
+
+  <p id="lifeScenario"></p>
+
+  <button onclick="makeChoice(1)">Good Choice</button>
+  <button onclick="makeChoice(-1)">Selfish Choice</button>
+
+  <p id="lifeStats"></p>
+</section>
+
+<section id="countdown">
+  <h2>🎆 Festival Countdown</h2>
+  <p id="festivalCountdown"></p>
+</section>
+
+<section id="myths">
+  <h2>❓ Hinduism Myth Busters</h2>
+
+  <div class="myth">
+    <strong>❌ Hindus worship cows</strong>
+    <p>✔ Cows are respected, not worshipped.</p>
+  </div>
+
+  <div class="myth">
+    <strong>❌ Hinduism has millions of gods</strong>
+    <p>✔ Many gods are forms of one reality: Brahman.</p>
+  </div>
+</section>
+
+<section id="exam">
+  <h2>📖 GCSE Exam Practice</h2>
+
+  <p><strong>4 marks:</strong> Explain two Hindu beliefs about karma.</p>
+  <details>
+    <summary>Show Model Answer</summary>
+    <p>Karma means actions affect future lives. Good actions lead to better rebirth.</p>
+  </details>
+
+  <p><strong>12 marks:</strong> “Moksha is the most important Hindu belief.” Evaluate.</p>
+</section>
+
+<section id="quotes">
+  <h2>📚 Key Hindu Quotes</h2>
+  <ul>
+    <li>“Tat Tvam Asi” – You are that</li>
+    <li>“Ahimsa paramo dharma” – Non-violence is the highest duty</li>
+    <li>Bhagavad Gita 2:47 – Duty without attachment</li>
+  </ul>
+</section>
+
+<div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+
+<!-- Quiz Questions with Labels -->
+<p>1. What is Dharma?</p>
+<input type="radio" id="q1a1" name="q1" value="1"><label for="q1a1">Moral duty</label><br>
+<input type="radio" id="q1a2" name="q1" value="0"><label for="q1a2">A god</label><br>
+
+<p>2. What is Atman?</p>
+<input type="radio" id="q2a1" name="q2" value="1"><label for="q2a1">The soul</label><br>
+<input type="radio" id="q2a2" name="q2" value="0"><label for="q2a2">A festival</label><br>
+
+<p>3. What is Moksha?</p>
+<input type="radio" id="q3a1" name="q3" value="1"><label for="q3a1">Freedom from rebirth</label><br>
+<input type="radio" id="q3a2" name="q3" value="0"><label for="q3a2">Worship ritual</label><br>
+
+<p>4. Who removes obstacles?</p>
+<input type="radio" id="q4a1" name="q4" value="1"><label for="q4a1">Ganesha</label><br>
+<input type="radio" id="q4a2" name="q4" value="0"><label for="q4a2">Shiva</label><br>
+
+<p>5. What is Brahman?</p>
+<input type="radio" id="q5a1" name="q5" value="1"><label for="q5a1">Ultimate reality</label><br>
+<input type="radio" id="q5a2" name="q5" value="0"><label for="q5a2">A place</label><br>
+
+<p>6. Which text is a dialogue between Krishna and Arjuna?</p>
+<input type="radio" id="q6a1" name="q6" value="1"><label for="q6a1">Bhagavad Gita</label><br>
+<input type="radio" id="q6a2" name="q6" value="0"><label for="q6a2">Vedas</label><br>
+
+<p>7. What is Samsara?</p>
+<input type="radio" id="q7a1" name="q7" value="1"><label for="q7a1">Cycle of rebirth</label><br>
+<input type="radio" id="q7a2" name="q7" value="0"><label for="q7a2">Worship ritual</label><br>
+
+<p>8. Where can puja be performed?</p>
+<input type="radio" id="q8a1" name="q8" value="1"><label for="q8a1">Home or temple</label><br>
+<input type="radio" id="q8a2" name="q8" value="0"><label for="q8a2">Only temple</label><br>
+
+<p>9. What does Holi celebrate?</p>
+<input type="radio" id="q9a1" name="q9" value="1"><label for="q9a1">Colours and forgiveness</label><br>
+<input type="radio" id="q9a2" name="q9" value="0"><label for="q9a2">Harvest</label><br>
+
+<p>10. Who is the preserver god in the Trimurti?</p>
+<input type="radio" id="q10a1" name="q10" value="1"><label for="q10a1">Vishnu</label><br>
+<input type="radio" id="q10a2" name="q10" value="0"><label for="q10a2">Shiva</label><br>
+
+<button onclick="submitQuiz()">Submit Quiz</button>
+<p id="result"></p>
+<div id="badge" class="badge"></div>
+</div>
+</section>
+
+<section id="random-quiz">
+  <h2>🎲 Random Hinduism Quiz</h2>
+
+  <div class="quiz-box">
+    <p id="randomQuestion">Click start to generate a question!</p>
+
+    <div id="randomOptions"></div>
+
+    <button onclick="nextRandomQuestion()">Next Question</button>
+    <p id="randomFeedback"></p>
+    <p id="randomScore"></p>
+  </div>
+</section>
+
+<footer>
+<p>GCSE Religious Studies – Hinduism</p>
+</footer>
+
+<script>
+// Audio context
+let audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+// Ding sound for correct answer
+function dingSound() {
+  let osc = audioCtx.createOscillator();
+  let gain = audioCtx.createGain();
+  osc.type = "triangle";
+  osc.frequency.value = 880;
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.2);
+}
+
+// Confetti function
+function confetti() {
+  for (let i = 0; i < 150; i++) {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * window.innerWidth + "px";
+    c.style.backgroundColor = ["#ff9933","#ffd700","#ff3399","#66ccff","#99ff99"][Math.floor(Math.random()*5)];
+    c.style.animationDuration = (Math.random()*2 + 2) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+// Celebration tune
+function celebrationTune() {
+  let notes = [523, 659, 784, 1047]; // C5, E5, G5, C6
+  let duration = 0.2;
+  notes.forEach((freq, i) => {
+    let osc = audioCtx.createOscillator();
+    let gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = freq;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    osc.start(audioCtx.currentTime + i*duration);
+    osc.stop(audioCtx.currentTime + (i+1)*duration);
+  });
+}
+
+// Correct answer ding
+document.querySelectorAll(".quiz-box input").forEach(input => {
+  input.addEventListener("change", () => {
+    if(input.value === "1") dingSound();
+  });
+});
+
+// Quiz submission
+function submitQuiz() {
+  let score = 0;
+  for (let i = 1; i <= 10; i++) {
+    let q = document.querySelector(`input[name="q${i}"]:checked`);
+    if(q) score += Number(q.value);
+  }
+
+  document.getElementById("progressBar").style.width = (score/10*100) + "%";
+  
+  let badge = score <= 4 ? "🌱 Beginner" :
+              score <= 7 ? "📘 GCSE Scholar" : "🏆 Hinduism Expert";
+  
+  document.getElementById("result").innerHTML = `Score: <strong>${score}/10</strong>`;
+  document.getElementById("badge").innerHTML = badge;
+
+  confetti();
+
+  if(score === 10) {
+    celebrationTune();
+  } else {
+    let osc = audioCtx.createOscillator();
+    osc.type = "triangle";
+    osc.frequency.value = 600 + score*20;
+    osc.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.4);
+  }
+}
+
+// Hinduism search database
+const hinduismData = {
+  "dharma": "Dharma is a person’s moral duty and responsibilities in life.",
+  "atman": "Atman is the eternal soul, part of the ultimate reality, Brahman.",
+  "moksha": "Moksha is freedom from the cycle of birth, death, and rebirth (samsara).",
+  "samsara": "Samsara is the cycle of birth, death, and rebirth.",
+  "karma": "Karma is the idea that actions have consequences in this life or the next.",
+  "brahman": "Brahman is the ultimate reality, the eternal truth underlying all things.",
+  "ganesha": "Ganesha is the god who removes obstacles and is worshipped first in rituals.",
+  "shiva": "Shiva is the destroyer and transformer among the Trimurti.",
+  "vishnu": "Vishnu is the preserver of the universe and part of the Trimurti.",
+  "lakshmi": "Lakshmi is the goddess of wealth and prosperity.",
+  "saraswati": "Saraswati is the goddess of knowledge, learning, and the arts.",
+  "diwali": "Diwali is the festival of lights, celebrating the victory of light over darkness.",
+  "holi": "Holi is the festival of colours and forgiveness.",
+  "puja": "Puja is worship which can happen at home or in a temple, with offerings like flowers and incense.",
+  "yoga": "Yoga is a spiritual practice; there are four main paths: Bhakti, Karma, Jnana, and Raja.",
+  "4 big guys": "Jordan, Joseph, Levi, Kyle",
+  "evan": "Eww, its that annoying, weird, obnoxious, idiot",
+  "duck": "Handsome, Glorious king duck. So majestic and beautiful.",
+  "joseph": "The most majestic one out of the 4 big guys. How cute!",
+  "banji": "The most powerful mathematician of all time. His brain is powerful it transcends light and time. Even if he walks into a room, reality bends and he takes all knowledge into his massive brain",
+  "austin": "yo phone linging, ey big boi, come pick up the phone (chinese gong sound effect). yo boi ur eyes as wide as the earths diameter 👁👁",
+  "shabeeb": "the goat, hes so tuff"
+};
+
+// Search function
+function searchHinduism() {
+  const input = document.getElementById("searchInput").value.toLowerCase().trim();
+  const result = hinduismData[input];
+  const display = document.getElementById("searchResult");
+
+  if(result) {
+    display.innerHTML = `✅ <strong>${input.charAt(0).toUpperCase() + input.slice(1)}</strong>: ${result}`;
+  } else if(input === "") {
+    display.innerHTML = "❌ Please enter a term to search.";
+  } else {
+    display.innerHTML = `❌ No results found for "<strong>${input}</strong>". Try another term.`;
+  }
+}
+
+// Falling Om symbols function (orange)
+function omRain(count = 100, duration = 4000) {
+  for (let i = 0; i < count; i++) {
+    let om = document.createElement("div");
+    om.className = "confetti";
+    om.textContent = "🕉️";
+    om.style.fontSize = (Math.random() * 24 + 16) + "px"; // random size
+    om.style.left = Math.random() * window.innerWidth + "px";
+    om.style.animationDuration = (Math.random() * 2 + 2) + "s"; // fall speed
+    om.style.animationDelay = "0s"; // start instantly
+    om.style.color = "#ff6600"; // **orange Om symbols**
+    document.body.appendChild(om);
+    setTimeout(() => om.remove(), duration); // remove after duration
+  }
+}
+
+// Trigger Om rain on search
+function searchHinduism() {
+  const input = document.getElementById("searchInput").value.toLowerCase().trim();
+  const result = hinduismData[input];
+  const display = document.getElementById("searchResult");
+
+  if(result) {
+    display.innerHTML = `✅ <strong>${input.charAt(0).toUpperCase() + input.slice(1)}</strong>: ${result}`;
+    omRain(100, 4000); // smaller Om rain for search
+  } else if(input === "") {
+    display.innerHTML = "❌ Please enter a term to search.";
+  } else {
+    display.innerHTML = `❌ No results found for "<strong>${input}</strong>". Try another term.`;
+  }
+}
+
+// Trigger Om rain on page load (longer and more symbols)
+window.addEventListener("load", () => {
+  omRain(200, 8000); // 200 symbols, 8s duration for first load
+});
+
+// RANDOM QUIZ QUESTIONS
+const randomQuestions = [
+  {
+    question: "What is Dharma?",
+    options: ["A god", "Moral duty", "A festival", "A temple"],
+    answer: 1
+  },
+  {
+    question: "Who is the remover of obstacles?",
+    options: ["Vishnu", "Shiva", "Ganesha", "Brahma"],
+    answer: 2
+  },
+  {
+    question: "What is Moksha?",
+    options: ["Cycle of rebirth", "Freedom from rebirth", "Good karma", "Meditation"],
+    answer: 1
+  },
+  {
+    question: "Which god is the preserver in the Trimurti?",
+    options: ["Shiva", "Brahma", "Vishnu", "Ganesha"],
+    answer: 2
+  },
+  {
+    question: "What is Samsara?",
+    options: ["A ritual", "A god", "Cycle of rebirth", "Holy text"],
+    answer: 2
+  },
+  {
+    question: "Which festival is known as the festival of lights?",
+    options: ["Holi", "Diwali", "Navaratri", "Janmashtami"],
+    answer: 1
+  },
+  {
+    question: "What is Atman?",
+    options: ["The soul", "A god", "A temple", "A book"],
+    answer: 0
+  }
+];
+
+let currentRandom;
+let randomScore = 0;
+let randomTotal = 0;
+
+function nextRandomQuestion() {
+  document.getElementById("randomFeedback").innerHTML = "";
+
+  currentRandom = randomQuestions[Math.floor(Math.random() * randomQuestions.length)];
+
+  document.getElementById("randomQuestion").innerHTML = currentRandom.question;
+
+  const optionsDiv = document.getElementById("randomOptions");
+  optionsDiv.innerHTML = "";
+
+  currentRandom.options.forEach((opt, index) => {
+    const id = "rand" + index;
+    optionsDiv.innerHTML += `
+      <input type="radio" name="randQ" id="${id}" value="${index}">
+      <label for="${id}">${opt}</label>
+    `;
+  });
+
+  randomTotal++;
+
+  document.querySelectorAll('input[name="randQ"]').forEach(input => {
+    input.addEventListener("change", checkRandomAnswer);
+  });
+}
+
+function checkRandomAnswer(e) {
+  if (Number(e.target.value) === currentRandom.answer) {
+    randomScore++;
+    document.getElementById("randomFeedback").innerHTML = "✅ Correct!";
+    dingSound();
+  } else {
+    document.getElementById("randomFeedback").innerHTML =
+      `❌ Wrong. Correct answer: <strong>${currentRandom.options[currentRandom.answer]}</strong>`;
+  }
+
+  document.getElementById("randomScore").innerHTML =
+    `Score: ${randomScore} / ${randomTotal}`;
+}
+
+</script>
+
+<script>
+// Scroll progress
+window.addEventListener("scroll", () => {
+  let scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById("scrollProgress").style.width = scrolled + "%";
+});
+
+// Mode toggle
+function toggleMode() {
+  document.body.classList.toggle("simple");
+  document.body.classList.toggle("gcse");
+}
+
+// Karma game
+let karma = 0;
+function karmaChoice(value) {
+  karma += value;
+  document.getElementById("karmaScore").innerHTML =
+    karma >= 3 ? "🕉️ Moksha Achieved!" :
+    karma <= -3 ? "🔁 Rebirth Continues" :
+    "Karma Score: " + karma;
+}
+
+// Festival countdown (Diwali example)
+const diwali = new Date("2026-11-08");
+setInterval(() => {
+  const now = new Date();
+  const diff = diwali - now;
+  document.getElementById("festivalCountdown").innerHTML =
+    Math.ceil(diff / (1000*60*60*24)) + " days until Diwali 🎆";
+}, 1000);
+
+const samsaraInfo = {
+  "Birth": "The soul is reborn based on karma from past lives.",
+  "Life": "Actions in life create good or bad karma.",
+  "Death": "The body dies, but the atman continues.",
+  "Rebirth": "The soul enters a new life depending on karma."
+};
+
+document.querySelectorAll(".samsara-stage").forEach(stage => {
+  stage.addEventListener("click", () => {
+    const text = stage.innerText.trim();
+    document.getElementById("samsaraInfo").innerHTML = samsaraInfo[text];
+  });
+});
+
+const scenarios = [
+  "You help someone who is struggling.",
+  "You cheat to gain an advantage.",
+  "You show respect to your parents.",
+  "You harm someone for personal gain.",
+  "You donate food to the poor."
+];
+
+function updateStats() {
+  document.getElementById("lifeStats").innerHTML =
+    `Karma: ${life.karma} | Lives: ${life.lives}`;
+}
+
+function nextScenario() {
+  const s = scenarios[Math.floor(Math.random() * scenarios.length)];
+  document.getElementById("lifeScenario").innerHTML = s;
+}
+
+function makeChoice(value) {
+  life.karma += value;
+
+  if (life.karma >= 5) {
+    life.moksha = true;
+    document.getElementById("lifeScenario").innerHTML =
+      "🕉️ You achieved Moksha. The cycle ends.";
+    return;
+  }
+
+  if (life.karma <= -5) {
+    life.lives++;
+    life.karma = 0;
+    document.getElementById("lifeScenario").innerHTML =
+      "🔁 Rebirth occurs. A new life begins.";
+  }
+
+  updateStats();
+  nextScenario();
+}
+
+nextScenario();
+updateStats();
+
+let life = {
+  karma: 0,
+  lives: 1,
+  moksha: false
+};
+
+</script>
+
+</body>
+
+<div id="scrollProgress"></div>
+
+</html>
